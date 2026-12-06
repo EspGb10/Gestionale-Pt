@@ -535,7 +535,7 @@
     pageOpen: () => open,
     changed: c => { if(c && c.id) schedule(c.id); },
     dropped: id => { if(usable()){ post({op: "block", client: id}).catch(()=>{}); delete info[id]; } },   // v114: sempre (anche se gli avvisi non sono ancora caricati): link, dispositivo e avvisi spariscono
-    wiped: () => { if(Object.keys(info).length && usable()) post({op: "blockall"}).catch(()=>{}); info = {}; },
+    wiped: all => { if(usable()){ post(Object.assign({op: "blockall"}, all ? {all: true} : {})).catch(()=>{}); if(all && window.PTPush && window.PTPush.wipe) window.PTPush.wipe(); } info = {}; },   // v118: sempre; con “Tutto” anche blocchi e notifiche
     _poll: poll, _info: () => info, _snap: snap
   };
   /* avvio: appena il gestionale è collegato al salvataggio online */

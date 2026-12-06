@@ -184,6 +184,11 @@ input[type=text]{width:100%;font:inherit;padding:12px;border-radius:12px;border:
 .pd-f small{display:block;color:#000;font-size:.9rem;font-weight:800;text-transform:uppercase;letter-spacing:.02em}.pd-f b{display:block;min-height:1.4em;border-bottom:1px solid #000;padding:2px 0;font-size:.86rem}
 .pd-sg{grid-column:2;grid-row:1 / span 2;padding:16px 0 0 14px}.pd-sg small{font-size:1rem}.pd-img{height:88px;border-bottom:1.5px solid #000}.pd-img canvas{width:100%;height:100%;display:block}
 .pd-g{color:#6b6b6b}.pd-foot{margin:12px 0 0;color:#6b6b6b;font-size:.7rem}
+/* v118: striscia “fase di test” in fondo (sotto le finestre e il riquadro della firma) */
+.test-bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#9b1c1c;color:#fff;font:600 12px/1.35 system-ui,-apple-system,sans-serif;text-align:center;padding:6px 12px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -2px 8px rgba(0,0,0,.18)}
+.test-bar b{letter-spacing:.04em}
+body::after{content:"";display:block;height:calc(58px + env(safe-area-inset-bottom,0px))}
+.toast{bottom:calc(66px + env(safe-area-inset-bottom,0px)) !important}
 </style>
 </head>
 <body>
@@ -407,14 +412,15 @@ const PRIV_TX = {
       ["4. Base giuridica", "Esecuzione del servizio richiesto e consenso del cliente (art. 6, par. 1, lett. a e b GDPR)."],
       ["5. Modalità e sicurezza", "I dati sono trattati in modo riservato, con strumenti elettronici protetti da password (artt. 5 e 32 GDPR). Non sono diffusi né ceduti a terzi, salvo obblighi di legge."],
       ["6. Conservazione", "Per la durata del servizio e, dopo, solo per il tempo previsto dalla legge (art. 5, par. 1, lett. e GDPR)."],
-      ["7. Diritti del cliente", "In qualsiasi momento il cliente può chiedere l'accesso, la rettifica, la cancellazione o la limitazione dei propri dati, opporsi al trattamento e revocare il consenso (artt. 7 e 15–21 GDPR), e può presentare reclamo al Garante per la protezione dei dati personali (art. 77 GDPR)."]],
-    cons: "Il cliente dichiara di aver letto la presente informativa e acconsente al trattamento dei propri dati personali per le sole finalità indicate.",
+      ["7. Diritti del cliente", "In qualsiasi momento il cliente può chiedere l'accesso, la rettifica, la cancellazione o la limitazione dei propri dati, opporsi al trattamento e revocare il consenso (artt. 7 e 15–21 GDPR), e può presentare reclamo al Garante per la protezione dei dati personali (art. 77 GDPR)."],
+      ["8. Dichiarazione: fase di test", "Questo programma è in fase di test. Tutti i clienti, i nomi, i numeri di telefono, gli appuntamenti, le sedute, i pagamenti e le firme inseriti, dal primo all'ultimo e compresi quelli che verranno inseriti in futuro, sono dati inventati, usati solo per provare come funziona il programma nel tempo. Non riguardano persone, servizi o pagamenti reali."]],
+    cons: "Il cliente dichiara di aver letto la presente informativa e acconsente al trattamento dei propri dati personali per le sole finalità indicate. Dichiara inoltre di sapere che il programma è in fase di test e che tutti i dati inseriti sono inventati.",
     name: "Nome e cognome del cliente", when: "Data e ora", sig: "Firma del cliente",
     foot: "Firma elettronica apposta dal cliente sul proprio dispositivo; data e ora registrate al momento della firma.",
     sTitle: "Informativa sulla privacy", sSub: "Trattamento dei dati personali ai sensi del Regolamento UE 2016/679 (GDPR)",
     sWho: "Chi tratta i tuoi dati", sWhich: "Quali dati", sList: ["nome, cognome e numero di telefono", "le sedute fatte e le tue firme sulle sedute", "i pagamenti dei pacchetti"],
     sPur: "Finalità del trattamento", sPurT: "I dati sono trattati esclusivamente per lo svolgimento del servizio di personal training: gestione degli allenamenti, delle presenze, dei pacchetti e dei relativi pagamenti. Il loro conferimento fa parte della gestione del servizio, che il personal trainer e il cliente possono consultare e verificare in ogni momento.",
-    sLaw: "Nel rispetto della normativa", sLawT: "I dati sono gestiti secondo la normativa sulla privacy, solo ai fini dell'allenamento, e sono gli stessi che tu hai fornito per il servizio.",
+    sLaw: "Nel rispetto della normativa", sLawT: "I dati sono gestiti secondo la normativa sulla privacy, solo ai fini dell'allenamento, e sono gli stessi che tu hai fornito per il servizio. 🧪 Fase di test: tutti i dati inseriti, dal primo all'ultimo e anche quelli futuri, sono inventati.",
     doc: "Documento privacy (PDF)", docSub: "Il modulo completo: tocca per aprirlo",
     note: "Premendo “Ho letto e accetto” dai il consenso a usare i tuoi dati solo ai fini del servizio, e poi firmi il modulo.",
     ok: "Ho letto e accetto", signT: "Firma il modulo privacy", signHint: "Firma con il dito nel riquadro", clear: "Cancella", confirm: "Conferma firma",
@@ -428,14 +434,15 @@ const PRIV_TX = {
       ["4. Legal basis", "Performance of the requested service and the client's consent (art. 6(1)(a) and (b) GDPR)."],
       ["5. Methods and security", "The data are processed confidentially, with password-protected electronic tools (arts. 5 and 32 GDPR). They are not disclosed or transferred to third parties, except where required by law."],
       ["6. Retention", "For the duration of the service and, afterwards, only for the time required by law (art. 5(1)(e) GDPR)."],
-      ["7. Client's rights", "At any time the client may request access to, rectification, erasure or restriction of their data, object to the processing and withdraw consent (arts. 7 and 15–21 GDPR), and may lodge a complaint with the Italian Data Protection Authority (art. 77 GDPR)."]],
-    cons: "The client declares to have read this notice and consents to the processing of their personal data for the stated purposes only.",
+      ["7. Client's rights", "At any time the client may request access to, rectification, erasure or restriction of their data, object to the processing and withdraw consent (arts. 7 and 15–21 GDPR), and may lodge a complaint with the Italian Data Protection Authority (art. 77 GDPR)."],
+      ["8. Statement: test phase", "This app is in a test phase. All clients, names, phone numbers, appointments, sessions, payments and signatures entered, from the first to the last and including those that will be entered in the future, are invented data, used only to test how the app works over time. They do not concern real people, services or payments."]],
+    cons: "The client declares to have read this notice and consents to the processing of their personal data for the stated purposes only. The client also acknowledges that the app is in a test phase and that all data entered are invented.",
     name: "Client's full name", when: "Date and time", sig: "Client's signature",
     foot: "Electronic signature applied by the client on their own device; date and time recorded at the moment of signing.",
     sTitle: "Privacy notice", sSub: "Processing of personal data under EU Regulation 2016/679 (GDPR)",
     sWho: "Who processes your data", sWhich: "Which data", sList: ["first name, last name and phone number", "the sessions done and your signatures on the sessions", "the package payments"],
     sPur: "Purpose of processing", sPurT: "The data are processed exclusively to provide the personal training service: management of workouts, attendance, packages and the related payments. Providing them is part of the management of the service, which the personal trainer and the client can consult and check at any time.",
-    sLaw: "In compliance with the law", sLawT: "The data are handled in accordance with privacy legislation, only for training purposes, and they are the same data you provided for the service.",
+    sLaw: "In compliance with the law", sLawT: "The data are handled in accordance with privacy legislation, only for training purposes, and they are the same data you provided for the service. 🧪 Test phase: all data entered, from the first to the last and future ones too, are invented.",
     doc: "Privacy document (PDF)", docSub: "The full form: tap to open it",
     note: "By tapping “I have read and I accept” you consent to the use of your data for the service only, and then you sign the form.",
     ok: "I have read and I accept", signT: "Sign the privacy form", signHint: "Sign with your finger in the box", clear: "Clear", confirm: "Confirm signature",
@@ -523,6 +530,8 @@ function privacyFlow(o){
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const L = /^en/i.test(navigator.language || "") && !/^it/i.test(navigator.language || "");
   const T = (it, en) => L ? en : it;
+  /* v118: fase di test — tutti i dati sono inventati */
+  try{ document.body.insertAdjacentHTML("beforeend", `<div class="test-bar" role="note">🧪 <b>${T("FASE DI TEST", "TEST PHASE")}</b> · ${T("Tutti i clienti e i dati inseriti sono inventati e servono solo a provare il programma: non sono persone, appuntamenti o pagamenti reali.", "All clients and data entered are invented and only used to test the app: they are not real people, appointments or payments.")}</div>`); }catch(_){}
   document.documentElement.lang = L ? "en" : "it";
   if(L) document.title = "My journey";
   const dIt = iso => /^\d{4}-\d{2}-\d{2}/.test(iso || "") ? iso.slice(0,10).split("-").reverse().join("/") : "";
