@@ -17,7 +17,8 @@
      gpt:privpaper            hash: <cliente> -> {date, up, size}   (l'elenco, senza il file)
      GET  /api/privacy?paper=ID                       -> {doc:{date, up, size, data}}
      POST {op:"paper", client, date, data}  carica (se il documento era solo mandato al cliente, l'invio si annulla)
-     POST {op:"paperdel", client}           elimina il modulo cartaceo (drop e wipe cancellano anche questo) */
+     POST {op:"paperdel", client}           elimina il modulo cartaceo (drop e wipe cancellano anche questo)
+   v118: POST {op:"restore", client, doc}  rimette un modulo firmato (importazione in un programma nuovo) */
 const {kv, missing, authorized, readJson, send, P} = require("./kvlib");
 
 const VERSION = 1;                                         // versione del testo del modulo
@@ -118,6 +119,14 @@ module.exports = async (req, res) => {
       if(rec && rec.st === "sent") cmds.push(["HDEL", KEY, c]);              // era solo mandato: il cliente non lo vede più
       await kv(cmds);
       return send(res, 200, {ok: true, item: meta, cancelled: !!(rec && rec.st === "sent")});
+    }
+    if(op === "restore"){                                  // v118: “Importa dati programma” in un programma nuovo: rimette il modulo firmato com'era
+      const d = body.doc && typeof body.doc === "object" ? body.doc : null;
+      if(!d || !STROKES(d.s) || !Number.isFinite(Number(d.at)) || Number(d.at) <= 0) return send(res, 400, {error:"doc"});
+      const n = {st: "signed", sent: Number(d.sent) || 0, at: Number(d.at), via: ["firma", "gestionale", "visuale"].includes(d.via) ? d.via : "gestionale",
+        lang: d.lang === "en" ? "en" : "it", v: Number(d.v) || VERSION, s: d.s};
+      await kv([["HSET", KEY, c, JSON.stringify(n)]]);
+      return send(res, 200, {ok: true, item: {st: n.st, sent: n.sent, at: n.at, via: n.via, lang: n.lang}});
     }
     if(op === "paperdel"){ await kv([["DEL", PDOC(c)], ["HDEL", PKEY, c]]); return send(res, 200, {ok: true}); }
     if(op === "del"){ await kv([["HDEL", KEY, c]]); return send(res, 200, {ok: true}); }

@@ -79,4 +79,5 @@ async function addSub(sub, name, lang){
   await kv(cmds);
 }
 const delSub = endpoint => kv([["HDEL", SKEY, subId(endpoint)]]);
-module.exports = {vapid, sendAll, addSub, delSub, subs, encrypt, vapidAuth};
+const wipeSubs = () => kv([["DEL", SKEY, VKEY]]);                       // v118: “Cancella tutto → Tutto”: telefoni iscritti e chiavi delle notifiche
+module.exports = {vapid, sendAll, addSub, delSub, subs, encrypt, vapidAuth, wipeSubs};

@@ -401,6 +401,7 @@ module.exports = async (req, res) => {
     if(body.op === "blockall"){                                  // tasto d'emergenza: spegne tutti i link
       const [flat] = await kv([["HGETALL", P + "view"]]);
       const cmds = [["DEL", P + "view"]];
+      if(body.all === true) cmds.push(["DEL", P + "viewban"]);   // v118: “Cancella tutto → Tutto”: spariscono anche i blocchi permanenti
       for(let i = 0; flat && i < flat.length; i += 2){
         cmds.push(["DEL", P + "viewsnap:" + flat[i]]);
         try{ const r = JSON.parse(flat[i+1]); if(r && TOK(r.token)) cmds.push(["DEL", P + "viewtok:" + r.token]); cmds.push(...sessDel(r)); }catch(_){}

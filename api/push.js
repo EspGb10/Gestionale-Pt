@@ -29,6 +29,7 @@ module.exports = async (req, res) => {
       await push.addSub(s, String(body.name || "").replace(/[\u0000-\u001f<>]/g, "").slice(0, 40), body.lang);
       return send(res, 200, {ok: true});
     }
+    if(op === "wipe"){ await push.wipeSubs(); return send(res, 200, {ok: true}); }   // v118: cancella tutte le iscrizioni alle notifiche
     if(op === "unsub"){ if(!URLOK(body.endpoint)) return send(res, 400, {error:"endpoint"}); await push.delSub(body.endpoint); return send(res, 200, {ok: true}); }
     if(op === "test"){
       if(typeof body.endpoint !== "string" || body.endpoint.length > 1000) return send(res, 400, {error:"endpoint"});   // (va solo ai telefoni già salvati)
