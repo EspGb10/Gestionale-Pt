@@ -1,3 +1,8 @@
+> ## 🧪 FASE DI TEST — DATI INVENTATI
+> Questo gestionale è in **fase di test**. **Tutti i clienti e tutti i dati inseriti** (nomi, numeri di telefono, appuntamenti, sedute, pagamenti, guadagni, firme e documenti), **dal primo all'ultimo e anche quelli che verranno inseriti in futuro**, sono **inventati** e servono solo a provare come risponde il programma nel tempo, in vista di un utilizzo futuro. Non riguardano persone, servizi o pagamenti reali.
+>
+> *TEST PHASE — all clients and data, from the first to the last and future ones too, are invented and only used to test the app.*
+
 # Gestionale Personal Trainer
 
 Clienti, pacchetti, sedute e pagamenti. Funziona nel browser e si installa sulla schermata Home dell'iPhone come un'app, anche senza internet.

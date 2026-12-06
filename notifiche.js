@@ -82,6 +82,11 @@
   const openView = () => { const b = $("pvHomeBtn"); if(b){ b.click(); return true; } return false; };
   if(CAN) navigator.serviceWorker.addEventListener("message", e=>{ if(e.data && e.data.open === "visuale") setTimeout(openView, 200); });
   if(location.hash === "#visuale"){ history.replaceState(null, "", location.pathname + location.search); let n = 0; const t = setInterval(()=>{ if(openView() || ++n > 30) clearInterval(t); }, 300); }
-  window.PTPush = {html, refresh};
+  async function wipe(){                                     // v118: “Cancella tutto → Tutto”: notifiche spente ovunque
+    try{ await sigApi("POST", "api/push", {op: "wipe"}); }catch(_){}
+    try{ if(CAN){ const s = await current(); if(s) await s.unsubscribe(); } }catch(_){}
+    state = "off";
+  }
+  window.PTPush = {html, refresh, wipe};
   setTimeout(refresh, 500);
 })();
