@@ -101,11 +101,9 @@ button:disabled{opacity:.45;cursor:default}
 .pd-f small{display:block;color:#000;font-size:.9rem;font-weight:800;text-transform:uppercase;letter-spacing:.02em}.pd-f b{display:block;min-height:1.4em;border-bottom:1px solid #000;padding:2px 0;font-size:.86rem}
 .pd-sg{grid-column:2;grid-row:1 / span 2;padding:16px 0 0 14px}.pd-sg small{font-size:1rem}.pd-img{height:88px;border-bottom:1.5px solid #000}.pd-img canvas{width:100%;height:100%;display:block}
 .pd-g{color:#6b6b6b}.pd-foot{margin:12px 0 0;color:#6b6b6b;font-size:.7rem}
-/* v118: striscia “fase di test” in fondo (sotto le finestre e il riquadro della firma) */
-.test-bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#9b1c1c;color:#fff;font:600 12px/1.35 system-ui,-apple-system,sans-serif;text-align:center;padding:6px 12px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -2px 8px rgba(0,0,0,.18)}
-.test-bar b{letter-spacing:.04em}
-body::after{content:"";display:block;height:calc(58px + env(safe-area-inset-bottom,0px))}
-.toast{bottom:calc(66px + env(safe-area-inset-bottom,0px)) !important}
+/* v119: avviso “fase di test” — una riga in cima (non fissa) */
+.test-note{margin:8px 12px 0;font:500 12px/1.35 system-ui,-apple-system,sans-serif;text-align:center;color:#b42318}
+@media (prefers-color-scheme:dark){ .test-note{color:#ff9b8f} }
 </style>
 </head>
 <body>
@@ -447,7 +445,7 @@ function privacyFlow(o){
   let L = false;                                                                   // la lingua la decide il gestionale (info.lang)
   const T = (it, en) => L ? en : it;
   /* v118: fase di test — tutti i dati sono inventati */
-  try{ document.body.insertAdjacentHTML("beforeend", `<div class="test-bar" role="note">🧪 <b>${T("FASE DI TEST", "TEST PHASE")}</b> · ${T("Tutti i clienti e i dati inseriti sono inventati e servono solo a provare il programma: non sono persone, appuntamenti o pagamenti reali.", "All clients and data entered are invented and only used to test the app: they are not real people, appointments or payments.")}</div>`); }catch(_){}
+  try{ document.body.insertAdjacentHTML("afterbegin", `<p class="test-note" role="note">🧪 <b>${T("Fase di test", "Test phase")}</b>: ${T("tutti i clienti e i dati sono inventati", "all clients and data are invented")}</p>`); }catch(_){}   // v119: una riga in cima
   const dIt = iso => iso ? iso.split("-").reverse().join("/") : "";
   function fail(code){
     box.innerHTML = `<div class="top"></div><h1>${T("Link non valido", "Link not valid")}</h1><p class="sub">${code === "expired"
